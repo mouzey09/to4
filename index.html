@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang chủ - Âm Nhạc</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Reset CSS cơ bản */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* --- ĐỊNH DẠNG TỔNG THỂ (DARK MODE) --- */
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background-color: #0a0a0a; /* Sửa thành nền đen sâu toàn trang */
+            color: #f1f1f1; 
+            color-scheme: dark; 
+        }
+
+       /* --- CSS PHẦN HEADER (DARK MODE) --- */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 20px;
+            background-color: #000000;
+            border-bottom: 1px solid #333;
+            font-size: 14px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .top-bar .hcm { color: #d32f2f; }
+        .top-bar .edu { color: #ffffff; }
+        .top-bar .khoi-thpt { color: #bbb; font-weight: normal; font-size: 13px; }
+
+        .banner {
+            width: 100%;
+            background-color: #111; 
+            text-align: center;
+        }
+        .banner img {
+            width: 100%;
+            max-height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .main-nav {
+            background-color: #1a1a1a; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            border-bottom: 3px solid #d32f2f;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li {
+            position: relative;
+        }
+        .nav-links a {
+            display: block;
+            color: #f1f1f1;
+            text-decoration: none;
+            padding: 16px 20px;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .nav-links a:hover {
+            background-color: #d32f2f;
+            color: #fff;
+        }
+        .nav-icon {
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .sub-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #222222;
+            padding: 12px 20px;
+            font-size: 13px;
+            color: #bbb;
+        }
+        .welcome-text {
+            color: #d32f2f;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .search-box {
+            display: flex;
+        }
+        .search-box input {
+            padding: 6px 12px;
+            border: 1px solid #444;
+            background-color: #111;
+            color: #fff;
+            outline: none;
+            width: 220px;
+            border-radius: 4px 0 0 4px;
+        }
+        .search-box button {
+            padding: 6px 16px;
+            background-color: #d32f2f;
+            color: #fff;
+            border: 1px solid #d32f2f;
+            cursor: pointer;
+            border-radius: 0 4px 4px 0;
+            transition: background-color 0.3s;
+        }
+        .search-box button:hover {
+            background-color: #b71c1c;
+        }
+
+        /* --- CSS PHẦN BODY BÀI VIẾT (DARK MODE) --- */
+        .article-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px;
+            background-color: #151515; 
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+            border: 1px solid #222;
+        }
+
+        .song-section {
+            margin-bottom: 60px; 
+            padding-bottom: 40px;
+            border-bottom: 2px dashed #333; 
+        }
+
+        .song-section:last-child {
+            border-bottom: none; 
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .song-title {
+            font-size: 30px;
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .song-meta {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .meta-tag {
+            background-color: #222;
+            padding: 6px 15px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #ccc;
+            font-weight: 600;
+            border: 1px solid #333;
+        }
+
+        .audio-player {
+            width: 100%;
+            margin-bottom: 25px;
+            outline: none;
+        }
+
+        .song-cover {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .song-details h4 {
+            font-size: 18px;
+            color: #d32f2f; 
+            margin-top: 25px;
+            margin-bottom: 12px;
+            border-left: 4px solid #d32f2f;
+            padding-left: 10px;
+        }
+
+        .song-details p {
+            font-size: 16px;
+            line-height: 1.7; 
+            color: #bbbbbb; 
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* Định dạng danh sách điểm nhấn xuống dòng */
+        .song-details ul {
+            list-style-type: cubic-bezier;
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .song-details ul li {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #bbbbbb;
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+
+        .song-details ul li strong {
+            color: #ffffff; /* Làm nổi bật tiêu đề nhỏ của danh sách */
+        }
+
+        /* --- CSS PHẦN FOOTER (DARK MODE) --- */
+        .site-footer {
+            background-color: #1a1a1a;
+            color: #f1f1f1;
+            padding: 50px 20px 20px;
+            margin-top: 40px;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            color: #fff;
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background-color: #d32f2f; 
+        }
+
+        .footer-column p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #bbb;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul a {
+            color: #bbb;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul a:hover {
+            color: #d32f2f;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background-color: #333;
+            color: #fff;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: #d32f2f;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            font-size: 13px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="top-bar">
+        <div class="logo-text"><span class="hcm">Tổ</span> <span class="edu">4</span></div>
+        <div class="khoi-thpt">12C8</div>
+    </div>
+
+    <div class="banner">
+        <img src="banner.jpg" alt="Banner">
+    </div>
+
+    <nav class="main-nav">
+        <ul class="nav-links">
+            <li><a href="#"><i class="fas fa-home"></i></a></li>
+            <li><a href="#">TIN TỨC <i class="fas fa-caret-down"></i></a></li>
+            <li><a href="#">BẢNG XẾP HẠNG</a></li>
+            <li><a href="#">THỂ LOẠI <i class="fas fa-caret-down"></i></a></li>
+            <li><a href="#">NGHỆ SĨ <i class="fas fa-caret-down"></i></a></li>
+            <li><a href="#">GÓC REVIEW</a></li>
+            <li><a href="#">SỰ KIỆN - SHOW DIỄN</a></li>
+            <li><a href="#">LIÊN HỆ</a></li>
+        </ul>
+        <div class="nav-icon">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <div class="sub-bar">
+        <div class="date-time"></div>
+        <div class="welcome-text">
+            Chào mừng đến với chuyên trang âm nhạc
+        </div>
+        <div class="search-box">
+            <input type="text" placeholder="Từ khóa tìm kiếm">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </div>
+    </div>
+</header>
+
+<main class="article-container">
+    
+    <article class="song-section">
+        <h2 class="song-title">1. Nơi Này Có Anh</h2>
+        
+        <div class="song-meta">
+            <span class="meta-tag">Sơn Tùng M-TP</span>
+            <span class="meta-tag">2017</span>
+            <span class="meta-tag">Pop / R&B</span>
+        </div>
+
+        <audio controls class="audio-player">
+            <source src="nnca.mp3" type="audio/mpeg">
+            Trình duyệt của bạn không hỗ trợ thẻ audio.
+        </audio>
+
+        <img class="song-cover" src="nnca.jpg" alt="Nơi Này Có Anh">
+
+        <div class="song-details">
+            <h4>Về bài hát</h4>
+            <p style="text-indent: 30px;">"Nơi Này Có Anh" là một bản Pop/R&B mang giai điệu ngọt ngào, vui tươi và tràn đầy năng lượng hạnh phúc. Khác với những bản hit cá tính hay nổi loạn trước đó, ca khúc này là món quà đặc biệt mà Sơn Tùng M-TP dành tặng cho cộng đồng người hâm mộ (Sky) nhân dịp Valentine năm 2017. Bài hát kể về câu chuyện tình yêu gà bông siêu dễ thương, ghi lại những khoảnh khắc bình dị nhưng ngọt ngào mà bất cứ cặp đôi nào cũng thấy mình ở trong đó.</p>
+            
+            <h4>Thông tin ca sĩ</h4>
+            <p style="text-indent: 30px;">Sơn Tùng M-TP: Tên thật là Nguyễn Thanh Tùng, là một trong những nghệ sĩ tiên phong, có sức ảnh hưởng lớn nhất và sở hữu lượng fandom đông đảo bậc nhất lịch sử âm nhạc đương đại Việt Nam. Anh được mệnh danh là "ông hoàng tạo hit" của V-Pop với tư duy âm nhạc quốc tế, khả năng tự sáng tác và phong cách trình diễn độc bản.</p>
+
+            <h4>Điểm nhấn / Thành tích</h4>
+            <ul>
+                <li><strong>Kỷ lục thế giới lúc ra mắt:</strong> MV đạt hơn 7 triệu lượt xem trong vòng 24 giờ đầu tiên, xuất sắc lọt vào danh sách những MV được xem nhiều nhất thế giới trong ngày trên YouTube tại thời điểm đó.</li>
+                <li><strong>Cán mốc 300 triệu view:</strong> Là một trong số ít những MV thuần Việt đạt cột mốc hơn 300 triệu lượt xem trên YouTube, khẳng định sức sống bền bỉ theo năm tháng.</li>
+                <li><strong>Visual quay tại Hàn Quốc:</strong> Toàn bộ MV được ghi hình tại đảo Jeju (Hàn Quốc) với những thước phim đẹp lung linh, lãng mạn như phim truyền hình Hàn Quốc, tạo nên một cơn sốt check-in và travel vlog thời điểm bấy giờ.</li>
+            </ul>
+        </div>
+    </article>
+
+    <article class="song-section">
+        <h2 class="song-title">2. Ước Mơ Của Mẹ</h2>
+        
+        <div class="song-meta">
+            <span class="meta-tag">Văn Mai Hương</span>
+            <span class="meta-tag">2020</span>
+            <span class="meta-tag">Pop Ballad</span>
+        </div>
+
+        <audio controls class="audio-player">
+            <source src="umcm.mp3" type="audio/mpeg">
+        </audio>
+
+        <img class="song-cover" src="umcm.jpg" alt="Ước Mơ Của Mẹ">
+
+        <div class="song-details">
+            <h4>Về bài hát</h4>
+            <p style="text-indent: 30px;">"Ước Mơ Của Mẹ" là một bản ballad đầy xúc động, viết về những hy sinh thầm lặng của người mẹ. Bài hát là cuộc đối thoại nghẹn ngào giữa con và mẹ, nơi người con nhận ra rằng mẹ cũng từng có tuổi trẻ, từng có những ước mơ hoài bão riêng, nhưng đã gác lại tất cả để đổi lấy nụ cười và sự trưởng thành của con. Với giai điệu chậm rãi, sâu lắng cùng ca từ như những lời thủ thỉ, ca khúc dễ dàng lấy đi nước mắt của người nghe bởi sự đồng cảm sâu sắc.</p>
+            
+            <h4>Thông tin ca sĩ</h4>
+            <p style="text-indent: 30px;">Văn Mai Hương: Áquân Vietnam Idol 2010, là một trong những nữ ca sĩ có kỹ thuật thanh nhạc hàng đầu và phong độ ổn định nhất V-Pop. Cô sở hữu chất giọng soprano (nữ cao) vừa nội lực vừa tràn đầy cảm xúc. Văn Mai Hương đặc biệt thành công khi thể hiện các ca khúc có chiều sâu tâm lý và đòi hỏi khả năng truyền tải câu chuyện cao.</p>
+
+            <h4>Điểm nhấn / Thành tích</h4>
+            <ul>
+                <li><strong>Nhạc phim quốc dân:</strong> Ca khúc gốc là nhạc phim của bộ phim truyền hình ăn khách "Vua Bánh Mì" (phiên bản Việt), góp phần đẩy cảm xúc của các phân đoạn gia đình lên cao trào và ghim sâu vào tâm trí khán giả.</li>
+                <li><strong>Sức sống bền bỉ và độ phủ sóng:</strong> Dù ra mắt từ năm 2020, ca khúc vẫn có sức sống cực kỳ bền bỉ, thường xuyên được hát vang trong các dịp Lễ Vu Lan, Ngày của Mẹ, hoặc các buổi lễ tốt nghiệp, tri ân.</li>
+                <li><strong>Hàng loạt bản Cover triệu view:</strong> Ca khúc đã được rất nhiều nghệ sĩ gạo cội lẫn các ca sĩ trẻ cover lại (như Cara, Thùy Chi, Đông Nhi...), tạo nên một làn sóng lan tỏa thông điệp yêu thương gia đình mạnh mẽ trên internet.</li>
+            </ul>
+        </div>
+    </article>
+
+    <article class="song-section">
+        <h2 class="song-title">3. Bắc Bling</h2>
+        
+        <div class="song-meta">
+            <span class="meta-tag">Hòa Minzy ft. Xuân Hinh</span>
+            <span class="meta-tag">2025</span>
+            <span class="meta-tag">Dân gian đương đại / Rap</span>
+        </div>
+
+        <audio controls class="audio-player">
+            <source src="bb.mp3" type="audio/mpeg">
+        </audio>
+
+        <img class="song-cover" src="bb.jpg" alt="Bắc Bling">
+
+        <div class="song-details">
+            <h4>Về bài hát</h4>
+            <p style="text-indent: 30px;">"Bắc Bling" là một sự giao thoa độc đáo giữa những làn điệu chèo, dân ca quan họ Bắc Ninh mộc mạc và nhịp điệu Rap/Hiphop hiện đại đầy năng động. Tựa đề "Bắc Bling" khéo léo kết hợp giữa chữ "Bắc" trong Kinh Bắc và "Bling" (sự lấp lánh, hào nhoáng của văn hóa hiện đại). Bài hát là bức tranh tôn vinh những nét đẹp văn hóa truyền thống của vùng đồng bằng Bắc Bộ nhưng được nhìn qua lăng kính đầy năng lượng, trẻ trung và kiêu hãnh của thế hệ Gen Z.</p>
+            
+            <h4>Thông tin ca sĩ</h4>
+            <p style="text-indent: 30px;"><strong>Hòa Minzy:</strong> Nữ ca sĩ sở hữu giọng hát nội lực, truyền cảm và là "gương mặt vàng" của dòng nhạc pop mang âm hưởng dân gian đương đại tại Việt Nam. Cô luôn biết cách làm mới các giá trị truyền thống qua góc nhìn hiện đại để tiếp cận khán giả trẻ.</p>
+            <p style="text-indent: 30px;"><strong>NSND Xuân Hinh:</strong> Được mệnh danh là "Vua chèo đất Bắc", ông là một tượng đài của nghệ thuật sân khấu truyền thống Việt Nam. Màn góp giọng và diễn xuất độc bản, duyên dáng của ông trong ca khúc này mang lại một sức hút vô cùng đặc biệt, kết nối hoàn hảo khoảng cách giữa hai thế hệ nghệ sĩ.</p>
+
+            <h4>Điểm nhấn / Thành tích</h4>
+            <ul>
+                <li><strong>Sự kết hợp thế hệ độc nhất:</strong> Màn collab bùng nổ đầy bất ngờ giữa một ngôi sao nhạc trẻ và một cây đại thụ của nghệ thuật chèo truyền thống, tạo nên hiệu ứng truyền thông cực lớn ngay khi công bố.</li>
+                <li><strong>Visual MV đậm chất nghệ thuật:</strong> MV gây ấn tượng mạnh về thị giác với trang phục cổ phục Kinh Bắc được cách điệu tinh tế, kết hợp với các bối cảnh kiến trúc cổ kính được dàn dựng công phu.</li>
+                <li><strong>Sức lan tỏa văn hóa:</strong> Ca khúc nhanh chóng lọt top thịnh hành và trở thành nguồn cảm hứng cho hàng loạt trào lưu biến hình, diện cổ phục và biên đạo múa dân gian của giới trẻ trên các nền tảng mạng xã hội.</li>
+            </ul>
+        </div>
+    </article>
+
+    <article class="song-section">
+        <h2 class="song-title">4. Còn Gì Đẹp Hơn</h2>
+        
+        <div class="song-meta">
+            <span class="meta-tag">Nguyễn Hùng</span>
+            <span class="meta-tag">2025</span>
+            <span class="meta-tag">Pop Ballad</span>
+        </div>
+
+        <audio controls class="audio-player">
+            <source src="cgdh.mp3" type="audio/mpeg">
+        </audio>
+
+        <img class="song-cover" src="cgdh.jpg" alt="Còn Gì Đẹp Hơn">
+
+        <div class="song-details">
+            <h4>Về bài hát</h4>
+            <p style="text-indent: 30px;">"Còn Gì Đẹp Hơn" là một bản Pop Ballad đầy sâu lắng, mang giai điệu trầm buồn nhưng không kém phần da diết. Bài hát là những lời tự sự đầy hoài niệm về một tình yêu đã qua, tôn vinh những ký ức đẹp đẽ nhất mà cả hai đã từng có cùng nhau. Với ca từ giàu chất thơ và bản phối chú trọng vào nhạc cụ mộc như Piano và String, ca khúc dễ dàng chạm đến trái tim của những ai đã và đang trải qua những tiếc nuối trong tình cảm.</p>
+            
+            <h4>Thông tin ca sĩ</h4>
+            <p style="text-indent: 30px;">Nguyễn Hùng: Là một giọng ca trẻ đầy triển vọng trong dòng nhạc Pop Ballad tại Việt Nam. Anh sở hữu chất giọng nam trung trầm ấm, dày dặn và có khả năng truyền tải cảm xúc tự sự rất tốt. Nguyễn Hùng đang dần khẳng định lối đi riêng của mình bằng việc tập trung vào những ca khúc có chiều sâu về ca từ và giai điệu tình cảm, nhẹ nhàng.</p>
+
+            <h4>Điểm nhấn / Thành tích</h4>
+            <ul>
+                <li><strong>Giai điệu bắt tai trên MXH:</strong> Phần điệp khúc của bài hát nhanh chóng trở thành âm thanh xu hướng (trending audio) trên các nền tảng video ngắn nhờ ca từ đánh trúng tâm lý giới trẻ.</li>
+                <li><strong>Sự đón nhận từ người hâm mộ:</strong> Tuy là một sản phẩm mới, ca khúc đã nhanh chóng lọt vào các playlist Pop Ballad thịnh hành trên các nền tảng streaming nhạc số lớn tại Việt Nam như Zing MP3 và Spotify.</li>
+                <li><strong>Đánh giá chuyên môn:</strong> Nhận được nhiều phản hồi tích cực từ khán giả nhờ kỹ thuật xử lý bài hát tinh tế, tự nhiên và không lạm dụng kỹ xảo phòng thu.</li>
+            </ul>
+        </div>
+    </article>
+
+    <article class="song-section">
+        <h2 class="song-title">5. Nấu Ăn Cho Em</h2>
+        
+        <div class="song-meta">
+            <span class="meta-tag">Đen Vâu ft. PiaLinh</span>
+            <span class="meta-tag">2023</span>
+            <span class="meta-tag">Rap / Acoustic</span>
+        </div>
+
+        <audio controls class="audio-player">
+            <source src="nace.mp3" type="audio/mpeg">
+        </audio>
+
+        <img class="song-cover" src="nace.jpg" alt="Nấu Ăn Cho Em">
+
+        <div class="song-details">
+            <h4>Về bài hát</h4>
+            <p style="text-indent: 30px;"><i>Nấu Ăn Cho Em</i> là một bản bản rap nhẹ nhàng, kết hợp hài hòa với chất giọng acoustic trong trẻo của PiaLinh. Ca khúc là những lời tự sự mộc mạc của Đen Vâu về hành trình đi lên vùng cao thăm các em nhỏ bản cao (Điện Biên). Với giai điệu healing, ca từ giàu tính nhân văn và hình ảnh MV chân thực, bài hát không chỉ đơn thuần là giải trí mà còn là một dự án cộng đồng đầy ý nghĩa, kêu gọi mọi người cùng chung tay nuôi cơm và xây trường cho trẻ em vùng sâu vùng xa.</p>
+            
+            <h4>Thông tin ca sĩ</h4>
+            <p style="text-indent: 30px;">Đen Vâu: Tên thật là Nguyễn Đức Cường, là một trong những rapper thành công và có sức ảnh hưởng lớn nhất tại Việt Nam. Anh nổi tiếng với phong cách rap tử tế, ca từ đậm chất đời, mộc mạc và giàu triết lý chiêm nghiệm.</p>
+            <p style="text-indent: 30px;">PiaLinh: Tên thật là Nguyễn Hoàng Linh (sinh năm 2004), là một tân binh sở hữu giọng hát trong trẻo, nhẹ nhàng và giàu cảm xúc. Màn góp giọng trong ca khúc này chính là bệ phóng lớn giúp cô đến gần hơn với khán giả đại chúng trước khi tham gia Vietnam Idol 2023.</p>
+
+            <h4>Điểm nhấn / Thành tích</h4>
+            <ul>
+                <li><strong>Top 1 Trending YouTube:</strong> Đạt vị trí Top 1 Trending YouTube Việt Nam chỉ sau vài ngày ra mắt và giữ vững vị trí này trong nhiều tuần liên tiếp.</li>
+                <li><strong>Doanh thu từ thiện:</strong> Toàn bộ doanh thu từ lượt nghe và xem của bài hát được Đen Vâu dành trọn để nuôi cơm và xây trường cho các em nhỏ vùng cao thông qua dự án "Nuôi Em".</li>
+                <li><strong>Lan tỏa giá trị nhân văn:</strong> Ca khúc đã giúp dự án "Nuôi Em" nhận được hàng chục nghìn lượt nhận nuôi con nuôi bản mệnh mới từ các mạnh thường quân ngay sau khi MV phát hành.</li>
+                <li><strong>Giải thưởng lớn:</strong> Nhận được sự đánh giá cao từ giới chuyên môn và công chúng, càn quét nhiều hạng mục giải thưởng về dự án cộng đồng và âm nhạc truyền cảm hứng trong năm 2023.</li>
+            </ul>
+        </div>
+    </article>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <div class="footer-column">
+            <h3>Về Chúng Tôi</h3>
+            <p>Dự án website thông tin âm nhạc được thực hiện bởi <strong>Tổ 4 - Lớp 12C8</strong>. Đây là nơi tổng hợp, cập nhật những bản hit đình đám và phân tích sâu sắc về xu hướng âm nhạc Việt Nam hiện đại.</p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Liên Kết Nhanh</h3>
+            <ul>
+                <li><a href="#">Trang chủ</a></li>
+                <li><a href="#">Bảng xếp hạng V-Pop</a></li>
+                <li><a href="#">Góc Review Âm Nhạc</a></li>
+                <li><a href="#">Sự kiện - Show diễn</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>Kết Nối</h3>
+            <p style="margin-bottom: 15px;">Theo dõi chúng tôi để không bỏ lỡ tin tức âm nhạc nóng hổi nhất:</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/le.ng.tri.cuong"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/daevius.hulg?igsh=enc4ZGJodjI2czJs"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@abcdefgjkqzx?_r=1&_t=ZS-96PcpLJZbTl"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.youtube.com/@DH1505akahpt"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 Bản quyền thuộc về Tổ 4 - Lớp 12C8. Thiết kế phục vụ bài tập thực hành.</p>
+    </div>
+</footer>
+
+</body>
+</html>
